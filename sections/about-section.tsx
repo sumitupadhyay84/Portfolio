@@ -114,7 +114,7 @@ export function AboutSection() {
               className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4"
             >
               {[
-                { value: "1+", label: "Year Experience" },
+                { value: "1.50+", label: "Year Experience" },
                 { value: "10+", label: "Projects Built" },
                 { value: "5K+", label: "Users Served" },
               ].map((stat) => (
