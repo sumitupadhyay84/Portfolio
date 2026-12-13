@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Magnetic } from "@/components/magnetic";
 import { navLinks, siteConfig } from "@/constants/site";
 
@@ -10,11 +10,18 @@ type Props = {
 
 export function Navbar({ onNavigate }: Props) {
   const [scrolled, setScrolled] = useState(false);
+  const scrolledRef = useRef(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => {
+      const next = window.scrollY > 20;
+      if (next !== scrolledRef.current) {
+        scrolledRef.current = next;
+        setScrolled(next);
+      }
+    };
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -29,17 +36,21 @@ export function Navbar({ onNavigate }: Props) {
             scrolled ? "opacity-100" : "opacity-0"
           }`}
           style={{
-            background: "linear-gradient(to bottom, rgba(9, 9, 11, 0.7) 0%, rgba(9, 9, 11, 0) 100%)",
-            backdropFilter: "blur(8px)",
-            WebkitBackdropFilter: "blur(8px)",
+            background: "linear-gradient(to bottom, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.78) 65%, rgba(9, 9, 11, 0) 100%)",
+            backdropFilter: "blur(12px)",
+            WebkitBackdropFilter: "blur(12px)",
             WebkitMaskImage:
-              "linear-gradient(to bottom, black 20%, rgba(0, 0, 0, 0.7) 50%, transparent 100%)",
-            maskImage: "linear-gradient(to bottom, black 20%, rgba(0, 0, 0, 0.7) 50%, transparent 100%)",
+              "linear-gradient(to bottom, black 55%, rgba(0, 0, 0, 0.85) 75%, transparent 100%)",
+            maskImage: "linear-gradient(to bottom, black 55%, rgba(0, 0, 0, 0.85) 75%, transparent 100%)",
           }}
         />
 
         <Magnetic>
-          <a href="#top" className="group relative z-10 flex items-center gap-2">
+          <a
+            href="#top"
+            onClick={(event) => onNavigate(event, "#top")}
+            className="group relative z-10 flex items-center gap-2"
+          >
             <span className="font-sans text-sm font-semibold tracking-widest text-zinc-100 transition-colors duration-300 group-hover:text-cyan-400">
               {siteConfig.initials}
             </span>

@@ -4,17 +4,17 @@ export const siteConfig = {
   lastName: "Upadhyay",
   initials: "SU",
   role: "AI-Full Stack Developer",
-  rotatingRoles: ["FULL STACK DEV", "MERN DEVELOPER", "AI INTEGRATION "],
+  rotatingRoles: ["FULL STACK DEV", "MERN DEVELOPER", "AI INTEGRATION"],
   summary:
     "Passionate AI-Full Stack Developer with experience building scalable web applications using React, Next.js, Node.js, Express.js, TypeScript, PostgreSQL, MongoDB, Prisma, and modern cloud technologies.",
   heroTagline:
-    "I build intelligent digital experiences combining high-performance code with striking visual design.",
-  aboutHeadline: "Building Scalable Web Applications & Cloud Ready Systems",
+    "I engineer scalable code, AI-powered applications, and autonomous AI agents built to solve real-world problems at production scale.",
+  aboutHeadline: "Engineering AI-Powered Systems & Scalable Web Apps",
   aboutDescription:
-    "Passionate Full Stack Developer with experience building scalable web applications using React, Next.js, Node.js, Express.js, TypeScript, PostgreSQL, MongoDB, Prisma, and modern cloud technologies.",
+    "AI-Full Stack Developer building scalable web applications, autonomous AI agents, and cloud-ready APIs with React, Next.js, Node.js, TypeScript, PostgreSQL, MongoDB, and Prisma.",
   aboutHighlights: [
-    "With multiple production-ready projects built",
-    "available for remote opportunities worldwide",
+    "With production-grade SaaS and AI systems shipped",
+    "remote opportunities worldwide",
   ],
   email: "sumitupadhyay852@gmail.com",
   phone: "+91 8433198122",
@@ -23,7 +23,7 @@ export const siteConfig = {
   linkedin: "https://www.linkedin.com/in/sumit-upadhyay-7579aa225/",
   whatsapp: "https://wa.me/918433198122?text=Hi",
   resumeUrl: "",
-  image: "/images/developer-avatar.png",
+  image: "/images/profile-picture.png",
 };
 
 export const navLinks = [
@@ -88,20 +88,20 @@ export const skills = [
   { name: "Git", icon: "/svgs/git.svg" },
   { name: "GitHub", icon: "/svgs/github.svg" },
   { name: "AWS", icon: "/svgs/aws.svg" },
-  { name: "Python", icon: "/svgs/python.svg" },
-  { name: "C++", icon: "/svgs/cpp.svg" },
-  { name: "MySQL", icon: "/svgs/mysql.svg" },
-  { name: "CI/CD", icon: "/svgs/ci-cd.svg " },
-  { name: "FastAPI", icon: "/svgs/fastapi.svg" },
-  { name: "Microservices", icon: "/svgs/microservices.svg" },
-  { name: "MVC", icon: "/svgs/mvc.svg " },
-  { name: "Postman", icon: "/svgs/postman.svg" },
-  { name: "RAG", icon: "/svgs/rag.svg" },
-  { name: "Redis", icon: "/svgs/redis.svg" },
-  { name: "Agile", icon: "/svgs/agile.svg" },
-  { name: "Redux", icon: "/svgs/redux.svg" },
-  { name: "Shadcn UI", icon: "/svgs/shadcn.svg" },
-  { name: "Responsive", icon: "/svgs/responsive.svg" },
+  { name: "Python", icon: "" },
+  { name: "C++", icon: "" },
+  { name: "MySQL", icon: "" },
+  { name: "CI/CD", icon: "" },
+  { name: "FastAPI", icon: "" },
+  { name: "Microservices", icon: "" },
+  { name: "MVC", icon: "" },
+  { name: "Postman", icon: "" },
+  { name: "RAG", icon: "" },
+  { name: "Redis", icon: "" },
+  { name: "Agile", icon: "" },
+  { name: "Redux", icon: "" },
+  { name: "Shadcn UI", icon: "" },
+  { name: "Responsive", icon: "" },
 ];
 
 export const education = [

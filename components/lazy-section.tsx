@@ -40,7 +40,7 @@ export function LazySection({ children, id, className = "", minHeightClass = "" 
   }, [id]);
 
   return (
-    <div ref={ref} id={id} className={`${minHeightClass} ${className}`}>
+    <div ref={ref} id={id} className={`scroll-mt-16 md:scroll-mt-28 ${minHeightClass} ${className}`}>
       {visible ? children : <div className={minHeightClass} />}
     </div>
   );

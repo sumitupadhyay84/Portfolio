@@ -5,6 +5,7 @@ import { Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Magnetic } from "@/components/magnetic";
 import { siteConfig } from "@/constants/site";
+import { scrollToTarget } from "@/hooks/use-lenis";
 
 export function FloatingActions() {
   return (
@@ -55,7 +56,7 @@ export function ScrollToTop() {
     return scrollYProgress.on("change", (value) => setVisible(value > 0.02));
   }, [scrollYProgress]);
 
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  const scrollTop = () => scrollToTarget(0);
 
   return (
     <motion.button

@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     description:
       "Portfolio of Sumit Upadhyay - Full Stack Developer building modern scalable products.",
     type: "website",
-    images: ["/images/developer-avatar.png"],
+    images: ["/images/profile-picture.png"],
   },
   metadataBase: new URL("https://example.com"),
 };

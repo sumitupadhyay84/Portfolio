@@ -1,13 +1,14 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { useCallback, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { CustomCursor } from "@/components/custom-cursor";
 import { FloatingActions, ScrollToTop } from "@/components/floating-actions";
 import { LoadingScreen } from "@/components/loading-screen";
 import { LazySection } from "@/components/lazy-section";
 import { Navbar } from "@/components/navbar";
-import { useLenis } from "@/hooks/use-lenis";
+import { ScrollPortraitBridge } from "@/components/scroll-portrait-bridge";
+import { scrollToTarget, useLenis } from "@/hooks/use-lenis";
 import { AboutSection } from "@/sections/about-section";
 import { ContactSection } from "@/sections/contact-section";
 import { EducationSection } from "@/sections/education-section";
@@ -17,18 +18,28 @@ import { SkillsSection } from "@/sections/skills-section";
 
 export function PageShell() {
   const [loading, setLoading] = useState(true);
+  const [portraitDocked, setPortraitDocked] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const heroPortraitSlotRef = useRef<HTMLDivElement>(null);
+  const aboutPortraitColumnRef = useRef<HTMLDivElement>(null);
+  const aboutPortraitSlotRef = useRef<HTMLDivElement>(null);
+
   useLenis();
+
+  const handleLoaderComplete = useCallback(() => {
+    setLoading(false);
+  }, []);
 
   const navigate = useCallback((event: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
-    const target = document.querySelector(href);
-    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToTarget(href);
   }, []);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-zinc-950 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
       <AnimatePresence mode="wait">
-        {loading && <LoadingScreen key="loader" onComplete={() => setLoading(false)} />}
+        {loading && <LoadingScreen key="loader" onComplete={handleLoaderComplete} />}
       </AnimatePresence>
 
       <motion.div
@@ -43,12 +54,30 @@ export function PageShell() {
         <FloatingActions />
         <ScrollToTop />
 
-        <main>
-          <HeroSection onExplore={(event) => navigate(event, "#projects")} />
+        <ScrollPortraitBridge
+          heroSlotRef={heroPortraitSlotRef}
+          aboutColumnRef={aboutPortraitColumnRef}
+          aboutSlotRef={aboutPortraitSlotRef}
+          ready={!loading}
+          docked={portraitDocked}
+          onDockedChange={setPortraitDocked}
+          onReducedMotionChange={setReducedMotion}
+        />
 
-          <LazySection id="about" minHeightClass="min-h-[36rem] sm:min-h-[44rem] md:min-h-[56rem]">
-            <AboutSection />
-          </LazySection>
+        <main>
+          <HeroSection
+            onExplore={(event, href = "#projects") => navigate(event, href)}
+            portraitSlotRef={heroPortraitSlotRef}
+            showStaticPortrait={reducedMotion}
+          />
+
+          <div id="about" className="scroll-mt-16 md:scroll-mt-28">
+            <AboutSection
+              portraitColumnRef={aboutPortraitColumnRef}
+              portraitSlotRef={aboutPortraitSlotRef}
+              docked={portraitDocked}
+            />
+          </div>
 
           <LazySection id="skills" minHeightClass="min-h-fit">
             <SkillsSection />

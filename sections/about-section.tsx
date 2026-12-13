@@ -1,17 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { ThreePortrait } from "@/components/three-portrait";
+import { MapPin } from "lucide-react";
+import { RefObject } from "react";
+import { InteractivePortrait } from "@/components/interactive-portrait";
 import { Section } from "@/components/section";
 import { aboutTags, siteConfig } from "@/constants/site";
+import { cn } from "@/lib/utils";
 
-export function AboutSection() {
+type Props = {
+  portraitColumnRef: RefObject<HTMLDivElement | null>;
+  portraitSlotRef: RefObject<HTMLDivElement | null>;
+  docked: boolean;
+};
+
+export function AboutSection({ portraitColumnRef, portraitSlotRef, docked }: Props) {
   const headline = siteConfig.aboutHeadline;
 
   return (
     <Section
-      id="about"
       title="About Me"
       subtitle="Get to know me"
       className="flex flex-col justify-center"
@@ -19,30 +26,37 @@ export function AboutSection() {
       {/* Two-column layout: sticky avatar LEFT, scrollable text RIGHT */}
       <div className="mt-4 flex w-full flex-col items-start gap-8 md:mt-8 md:flex-row md:gap-10 lg:gap-16 xl:gap-20">
 
-        {/* LEFT: Sticky Avatar */}
-        <div className="flex w-full shrink-0 items-center justify-center md:sticky md:top-28 md:w-[34%] md:self-start lg:top-32 lg:w-[36%] xl:w-[34%]">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full"
-            style={{ maxWidth: "clamp(14rem, 50vw, 22rem)", aspectRatio: "3 / 4" }}
-          >
-            {/* Glow behind avatar */}
-            <div className="pointer-events-none absolute inset-0 z-0 rounded-3xl bg-cyan-500/5 blur-3xl" />
-
-            {/* Avatar card */}
-            <div className="relative z-10 h-full w-full overflow-hidden rounded-2xl border border-white/[0.06] bg-zinc-900/40 shadow-2xl shadow-black/60">
-              <ThreePortrait image={siteConfig.image} alt={siteConfig.name} />
+        {/* LEFT: Sticky Profile Portrait Column (outer non-sticky ref keeps coordinates exact) */}
+        <div
+          ref={portraitColumnRef}
+          className="flex w-full shrink-0 justify-center md:w-[34%] md:self-stretch lg:w-[36%] xl:w-[34%]"
+        >
+          <div className="flex w-full flex-col items-center md:sticky md:top-32 md:self-start">
+            <div
+              ref={portraitSlotRef}
+              className="relative aspect-[4/5] w-full"
+              style={{ maxWidth: "clamp(14rem, 50vw, 22rem)" }}
+            >
+              <div
+                className={cn(
+                  "h-full w-full",
+                  docked ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
+                )}
+              >
+                <InteractivePortrait
+                  image={siteConfig.image}
+                  alt={siteConfig.name}
+                  variant="about"
+                />
+              </div>
             </div>
 
-            {/* Name badge below avatar */}
+            {/* Name badge below portrait */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
               className="mt-4 flex flex-col items-center gap-1 text-center"
             >
               <span className="font-sans text-base font-bold text-zinc-100">
@@ -51,11 +65,12 @@ export function AboutSection() {
               <span className="font-mono text-xs font-semibold uppercase tracking-widest text-cyan-400">
                 {siteConfig.role}
               </span>
-              <span className="mt-1 font-mono text-[10px] tracking-wide text-zinc-500">
-                📍 {siteConfig.location}
+              <span className="mt-1 inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wide text-zinc-400">
+                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+                {siteConfig.location}
               </span>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
 
         {/* RIGHT: Scrollable Text Content */}
@@ -97,9 +112,11 @@ export function AboutSection() {
               }}
               className="mb-6 max-w-2xl text-sm font-medium leading-relaxed text-zinc-400 sm:text-base md:mb-8 md:text-lg lg:text-xl"
             >
-              Based in Noida, India, I am a{" "}
-              <strong className="text-zinc-100">{siteConfig.role}</strong> specializing in building
-              highly interactive SPA architectures, secure backend APIs, and scalable cloud systems.{" "}
+              Based in {siteConfig.location}, I am an{" "}
+              <strong className="text-zinc-100">{siteConfig.role}</strong> architecting{" "}
+              <strong className="text-zinc-100">AI-powered applications</strong>, autonomous{" "}
+              <strong className="text-cyan-400">AI agents</strong>, high-speed APIs, and
+              cloud-ready web platforms that solve real-world problems.{" "}
               <strong className="text-zinc-100">{siteConfig.aboutHighlights[0]}</strong>, I am
               actively available for{" "}
               <strong className="text-cyan-400">{siteConfig.aboutHighlights[1]}</strong>.
@@ -114,7 +131,7 @@ export function AboutSection() {
               className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4"
             >
               {[
-                { value: "1.50+", label: "Year Experience" },
+                { value: "2+", label: "Year Experience" },
                 { value: "10+", label: "Projects Built" },
                 { value: "5K+", label: "Users Served" },
               ].map((stat) => (

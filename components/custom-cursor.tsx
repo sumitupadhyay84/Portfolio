@@ -4,22 +4,20 @@ import { motion, useSpring } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 export function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const mouse = useRef({ x: -100, y: -100 });
-  const position = useRef({ x: -100, y: -100 });
-  const [hoverText, setHoverText] = useState(false);
-  const [hoverMedia, setHoverMedia] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [disabled, setDisabled] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const visibleRef = useRef(false);
+  const hoverStateRef = useRef<"default" | "text" | "media">("default");
 
-  const scale = useSpring(1, { stiffness: 500, damping: 28 });
-  const x = useSpring(-100, { stiffness: 500, damping: 28 });
-  const y = useSpring(-100, { stiffness: 500, damping: 28 });
+  const scale = useSpring(1, { stiffness: 450, damping: 28 });
+  const x = useSpring(-100, { stiffness: 550, damping: 32, mass: 0.35 });
+  const y = useSpring(-100, { stiffness: 550, damping: 32, mass: 0.35 });
 
   useEffect(() => {
     const check = () => {
       const isTouch =
         window.matchMedia("(max-width: 768px)").matches ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
         "ontouchstart" in window ||
         navigator.maxTouchPoints > 0;
       setDisabled(isTouch);
@@ -33,62 +31,69 @@ export function CustomCursor() {
     if (disabled) return;
 
     const onMove = (event: MouseEvent) => {
-      mouse.current = { x: event.clientX, y: event.clientY };
-      setHidden(false);
+      x.set(event.clientX - 20);
+      y.set(event.clientY - 20);
 
-      const target = event.target as HTMLElement;
-      setHoverMedia(!!target.closest("canvas, img, .no-custom-cursor"));
-      setHoverText(
-        !!target.closest(
-          "p, h1, h2, h3, h4, h5, h6, span, a, li, strong, em, label, button, input, textarea"
-        )
-      );
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
+
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+
+      let nextState: "default" | "text" | "media" = "default";
+      if (target.closest("canvas, img, .no-custom-cursor")) {
+        nextState = "media";
+      } else if (
+        target.closest("p, h1, h2, h3, h4, h5, h6, span, a, li, strong, em, label, button, input, textarea")
+      ) {
+        nextState = "text";
+      }
+
+      if (nextState !== hoverStateRef.current) {
+        hoverStateRef.current = nextState;
+        scale.set(nextState === "text" ? 2.4 : nextState === "media" ? 0.5 : 1);
+      }
     };
 
-    const onLeave = () => setHidden(true);
-    const onEnter = () => setHidden(false);
-
-    let frame = 0;
-    const animate = () => {
-      position.current.x += (mouse.current.x - position.current.x) * 0.18;
-      position.current.y += (mouse.current.y - position.current.y) * 0.18;
-      x.set(position.current.x - 20);
-      y.set(position.current.y - 20);
-      frame = requestAnimationFrame(animate);
+    const onLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
     };
 
-    window.addEventListener("mousemove", onMove);
+    const onEnter = () => {
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
+    };
+
+    window.addEventListener("mousemove", onMove, { passive: true });
     document.addEventListener("mouseleave", onLeave);
     document.addEventListener("mouseenter", onEnter);
-    frame = requestAnimationFrame(animate);
 
     return () => {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("mouseenter", onEnter);
-      cancelAnimationFrame(frame);
     };
-  }, [disabled, x, y]);
-
-  useEffect(() => {
-    if (disabled) return;
-    if (hoverText) scale.set(2.5);
-    else if (hoverMedia) scale.set(0.5);
-    else scale.set(1);
-  }, [hoverText, hoverMedia, scale, disabled]);
+  }, [disabled, scale, x, y]);
 
   if (disabled) return null;
 
   return (
     <motion.div
-      ref={cursorRef}
-      className={`pointer-events-none fixed left-0 top-0 z-[9999] mix-blend-difference transition-opacity duration-300 ${
-        hidden ? "opacity-0" : "opacity-100"
+      aria-hidden="true"
+      className={`pointer-events-none fixed left-0 top-0 z-[9999] mix-blend-difference transition-opacity duration-200 ${
+        visible ? "opacity-100" : "opacity-0"
       }`}
       style={{ x, y, willChange: "transform" }}
     >
       <motion.div
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition-transform duration-300"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-white"
         style={{ scale }}
       />
     </motion.div>

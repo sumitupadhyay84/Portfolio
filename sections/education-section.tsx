@@ -1,82 +1,131 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap, School } from "lucide-react";
+import { GraduationCap, School, Sparkles } from "lucide-react";
 import { Section } from "@/components/section";
 import { TiltCard } from "@/components/tilt-card";
 import { education } from "@/constants/site";
 
 function EducationIcon({ type }: { type: string }) {
-  if (type === "College") return <GraduationCap className="h-14 w-14 text-zinc-800 sm:h-16 sm:w-16 md:h-20 md:w-20 lg:h-24 lg:w-24" />;
-  return <School className="h-14 w-14 text-zinc-800 sm:h-16 sm:w-16 md:h-20 md:w-20 lg:h-24 lg:w-24" />;
+  if (type === "College") {
+    return <GraduationCap className="h-5 w-5 text-cyan-400" />;
+  }
+  return <School className="h-5 w-5 text-cyan-400" />;
 }
 
 export function EducationSection() {
   return (
-    <Section id="education" title="Education" subtitle="My Academic Journey">
-      <div className="relative mx-auto mt-6 flex w-full flex-col gap-10 sm:mt-8 md:mt-10 md:gap-14 md:px-4 lg:gap-20 lg:px-8">
-        {education.map((item, index) => (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8 }}
-            className="flex w-full flex-col items-start justify-between gap-6 border-b border-zinc-800/40 pb-10 last:border-0 last:pb-0 sm:gap-8 md:gap-10 md:pb-14 lg:flex-row lg:items-center lg:gap-14 lg:pb-20 xl:pb-24"
-          >
-            {/* Left: Info */}
-            <div className="relative flex w-full flex-row items-start gap-3 lg:w-1/2 lg:gap-5 xl:gap-6">
-              <div className="pointer-events-none absolute -left-3 -top-6 z-0 select-none opacity-20 sm:-left-4 sm:-top-8">
-                <EducationIcon type={item.type} />
-              </div>
-              <span className="z-10 select-none font-mono text-3xl font-black leading-none text-zinc-800/70 sm:text-4xl md:text-5xl lg:text-7xl">
-                {String(index + 1).padStart(2, "0")}
+    <Section title="Education" subtitle="Academic Neural Timeline">
+      <div className="relative mx-auto mt-6 flex w-full flex-col gap-10 pl-6 sm:mt-8 sm:pl-9 md:mt-10 md:gap-14 md:pl-10 lg:gap-16">
+        {/* Glowing vertical timeline spine */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-4 left-[7px] top-2 w-px bg-gradient-to-b from-cyan-400/70 via-blue-500/35 to-transparent sm:left-[11px]"
+        />
+
+        {education.map((item, index) => {
+          const [degreeTitle, degreeMajor] = item.degree.split(" | ");
+          const nodeLabel = `EDU_${String(index + 1).padStart(2, "0")}`;
+
+          return (
+            <motion.div
+              key={item.id}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
+              className="relative flex w-full flex-col items-start justify-between gap-6 border-b border-zinc-800/40 pb-10 last:border-0 last:pb-0 sm:gap-8 md:pb-12 lg:flex-row lg:items-center lg:gap-12"
+            >
+              {/* Glowing Timeline Node */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-6 top-2 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-cyan-300/80 bg-zinc-950 shadow-[0_0_14px_rgba(34,211,238,0.75)] sm:-left-[32px] md:-left-[36px]"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
               </span>
-              <div className="z-10 flex flex-1 flex-col">
-                <h3 className="text-lg font-extrabold leading-tight text-zinc-100 sm:text-xl md:text-2xl lg:text-3xl">
-                  {item.degree.split(" | ")[0]}
-                </h3>
-                {item.degree.includes("|") && (
-                  <span className="mt-1 block bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-base font-bold text-transparent sm:text-lg">
-                    {item.degree.split(" | ")[1]?.trim()}
+
+              {/* Left: Academic Metadata */}
+              <div className="relative flex min-w-0 w-full flex-col lg:w-[48%]">
+                <div className="mb-3 flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-950/35 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-cyan-300 sm:text-xs">
+                    <EducationIcon type={item.type} />
+                    {nodeLabel} {"//"} {item.type}
                   </span>
-                )}
-                <h4 className="mt-2 text-base font-medium text-zinc-400 sm:text-lg md:mt-3 md:text-xl">{item.institution}</h4>
-                <span className="mt-4 block text-[10px] font-medium uppercase tracking-widest text-zinc-500 sm:text-xs md:mt-6">
-                  ACADEMIC DETAILS
-                </span>
-                <div className="mt-2.5 flex flex-wrap gap-2">
-                  <span className="flex items-center rounded-full border border-cyan-500/30 bg-zinc-900/80 px-3 py-1 text-xs font-semibold text-cyan-400 shadow-[0_0_15px_rgba(34,211,238,0.1)] sm:px-4 sm:py-1.5 sm:text-sm">
+                  <span className="rounded-full border border-white/10 bg-zinc-900/80 px-3 py-1 font-mono text-[11px] font-semibold text-zinc-300 sm:text-xs">
                     {item.period}
                   </span>
                 </div>
-              </div>
-            </div>
 
-            {/* Right: Card */}
-            <div className="flex w-full items-center justify-center lg:w-1/2">
-              <TiltCard className="w-full">
-                <div
-                  className="group relative w-full overflow-hidden rounded-xl border border-white/10 bg-zinc-900/50 p-5 shadow-2xl sm:rounded-2xl sm:p-6 md:p-8"
-                  style={{ transformStyle: "preserve-3d" }}
-                >
-                  <div className="pointer-events-none absolute -right-24 -top-24 h-60 w-60 rounded-full bg-cyan-500/10 blur-[70px] sm:-right-32 sm:-top-32 sm:h-72 sm:w-72 sm:blur-[80px]" />
-                  <ul className="relative z-10 space-y-3 sm:space-y-4 md:space-y-5" style={{ transform: "translateZ(20px)" }}>
-                    {item.description.map((line) => (
-                      <li
-                        key={line}
-                        className="flex items-start text-xs text-zinc-400 transition-colors duration-300 group-hover:text-zinc-300 sm:text-sm md:text-base"
-                      >
-                        <span className="mr-2.5 mt-0.5 shrink-0 text-cyan-500/70 group-hover:text-cyan-400 sm:mr-3">•</span>
-                        <span className="leading-relaxed">{line}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </TiltCard>
-            </div>
-          </motion.div>
-        ))}
+                <h3 className="text-xl font-black leading-tight tracking-tight text-zinc-100 sm:text-2xl md:text-3xl">
+                  {degreeTitle}
+                </h3>
+
+                {degreeMajor && (
+                  <span className="mt-1.5 inline-block bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 bg-clip-text text-base font-bold text-transparent sm:text-lg">
+                    {degreeMajor.trim()}
+                  </span>
+                )}
+
+                <h4 className="mt-2.5 text-sm font-medium leading-relaxed text-zinc-400 sm:text-base md:text-lg">
+                  {item.institution}
+                </h4>
+              </div>
+
+              {/* Right: HUD Academic Card */}
+              <div className="w-full min-w-0 lg:w-[52%]">
+                <TiltCard className="w-full">
+                  <div
+                    className="group relative w-full overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/60 p-5 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-cyan-400/35 sm:p-6 md:p-7"
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    {/* Lightweight radial glow + cyber grid */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16)_0%,transparent_70%)]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-15"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
+                        backgroundSize: "24px 24px",
+                      }}
+                    />
+
+                    {/* Corner accents */}
+                    <span className="pointer-events-none absolute left-3 top-3 h-3 w-3 border-l border-t border-cyan-400/50" />
+                    <span className="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r border-t border-cyan-400/50" />
+
+                    {/* Card Telemetry Header */}
+                    <div className="relative z-10 mb-4 flex items-center justify-between border-b border-white/[0.06] pb-3 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                      <span className="inline-flex items-center gap-1.5 text-cyan-300">
+                        <Sparkles className="h-3 w-3" />
+                        Key Focus &amp; Outcomes
+                      </span>
+                      <span className="text-emerald-400">Verified</span>
+                    </div>
+
+                    <ul
+                      className="relative z-10 space-y-3 sm:space-y-4"
+                      style={{ transform: "translateZ(18px)" }}
+                    >
+                      {item.description.map((line) => (
+                        <li
+                          key={line}
+                          className="flex items-start text-xs leading-relaxed text-zinc-300/90 transition-colors duration-300 group-hover:text-zinc-100 sm:text-sm md:text-base"
+                        >
+                          <span className="mr-2.5 mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)] sm:mr-3" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </TiltCard>
+              </div>
+            </motion.div>
+          );
+        })}
       </div>
     </Section>
   );
